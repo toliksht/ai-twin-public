@@ -1,0 +1,39 @@
+A local twin of Grigory Rasputin. One Python process, no browser, no cloud.
+
+Run from the repository root, with the venv on and qdrant.exe already listening on localhost:6333, collection rasputin.
+
+python main.py --mode text
+python main.py --mode voice
+python main.py --mode avatar
+python main.py --mode text --questions eval\questions.txt --out eval\questions.runN.txt
+python main.py --help
+
+Modes
+
+text    Console. An empty line quits. Prints RAG, then the reply.
+voice   Microphone. Records from speech, stops after silence (~0.8 s). q quits.
+avatar  Same as voice, but the whole reply is one audio piece and the portrait is shown.
+        Esc or q in the "Rasputin" window stops the clip. If the window fails to open, sound goes to the speakers.
+
+A question batch asks each question alone: history is not carried across them. Lines that start with # are not asked.
+
+What runs
+
+Brain     Qwen/Qwen3-8B-FP8 + the LoRA from config.yaml (llm.lora_dir), GPU.
+Memory    Qdrant, collection rasputin. Embedder paraphrase-multilingual-mpnet-base-v2, 768, CPU.
+          The fact sheet and the books are searched together. A recognized sheet is read aloud and the model stays quiet.
+          Otherwise one card above min_score enters the prompt. The console prints top_k.
+          Thresholds: doc/eng/layers_and_prompt.md.
+Hearing   Faster-Whisper small, CPU, Russian. CUDA 13 and CTranslate2 are not aligned.
+Voice     Silero v5_6_ru, speaker aidar, 48 kHz, CPU. A little slower and hoarser. Speech reads the text and does not fix grammar.
+Portrait  models/avatar/rasputin.jpg and five mouths in models/avatar/mouths/. The mouth follows the reply letters. No neural lips.
+Prompt    datasets/books/rasputin/prompt_for_chat.txt
+Config    config.yaml
+
+Prepared lines, with no model: the empress's children, «Меня звать Григорием Ефимовичем Распутиным.», the parents, then a recognized fact sheet.
+«А в каком году?» and «у неё» are searched with the last named person. A batch run has no such name.
+
+Collection
+
+An ordinary restart of qdrant.exe from this folder does not wipe the data.
+A full rebuild is rasputin-rag/create_collection_improved.py. It deletes the collection and reloads rag/cards/*.jsonl, except rejects.jsonl. A card shorter than 20 words is skipped.

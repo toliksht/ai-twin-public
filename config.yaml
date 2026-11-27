@@ -1,0 +1,57 @@
+# Runtime config for the talking avatar. Paths are relative to repo root.
+
+qdrant:
+  host: localhost
+  port: 6333
+  collection: rasputin
+
+embedder:
+  model: sentence-transformers/paraphrase-multilingual-mpnet-base-v2
+  vector_size: 768
+  top_k: 5
+  min_score: 0.4
+
+llm:
+  base_model: Qwen/Qwen3-8B-FP8
+  lora_dir: models/lora_adapter
+  system_prompt_file: datasets/books/rasputin/prompt_for_chat.txt
+  device: cuda
+  load_in_4bit: false
+  max_new_tokens: 160
+  temperature: 0.3
+  top_p: 0.9
+  repetition_penalty: 1.3
+  no_repeat_ngram_size: 6
+  max_context_chars: 4000
+  context_hits: 1
+  history_turns: 30
+
+stt:
+  model: small
+  device: cpu
+  language: ru
+  hotwords: "Анна Вырубова, Головина, Муня, Юсупов, Распутин, Покровское, Прасковья"
+  sample_rate: 16000
+  max_seconds: 20
+  input_device: null  # set to a number from `python -m sounddevice` if the wrong mic is used
+  vad: true
+  silence_ms: 800
+  min_speech_ms: 250
+  pad_ms: 300
+
+tts:
+  enabled: true
+  model: v5_6_ru
+  speaker: aidar
+  sample_rate: 48000
+  tail_ms: 350
+  speed: 0.86
+  hoarse: 0.4
+
+avatar:
+  image: models/avatar/rasputin.jpg
+  video: models/avatar/avatar_video.mp4
+  target_fps: 25
+
+runtime:
+  mode: text  # text | voice | avatar

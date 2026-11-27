@@ -1,0 +1,39 @@
+Локальный двойник Григория Распутина. Один процесс Python, без браузера и без облака.
+
+Запуск из корня репозитория, venv включён, qdrant.exe уже слушает localhost:6333, коллекция rasputin.
+
+python main.py --mode text
+python main.py --mode voice
+python main.py --mode avatar
+python main.py --mode text --questions eval\questions.txt --out eval\questions.runN.txt
+python main.py --help
+
+Режимы
+
+text    Консоль. Пустая строка выходит. Печатает RAG, затем ответ.
+voice   Микрофон. Запись с голоса, стоп после тишины (~0.8 с). q выходит.
+avatar  Как voice, но весь ответ озвучивается одним куском и показывается портрет.
+        Esc или q в окне «Rasputin» обрывает ролик. Если окно не открылось, звук идёт в колонки.
+
+Пакет вопросов задаёт каждый вопрос отдельно: история между ними не переносится. Строки с # в файле не задаются.
+
+Что крутится
+
+Мозг      Qwen/Qwen3-8B-FP8 + LoRA из config.yaml (llm.lora_dir), GPU.
+Память    Qdrant, коллекция rasputin. Эмбеддер paraphrase-multilingual-mpnet-base-v2, 768, CPU.
+          Справка и книги ищутся вместе. Узнанная справка читается вслух, модель молчит.
+          Иначе в промпт попадает одна карточка выше min_score. В консоли печатаются top_k.
+          Пороги: doc/rus/layers_and_prompt.md.
+Слух      Faster-Whisper small, CPU, русский. CUDA 13 и CTranslate2 вместе не стоят.
+Голос     Silero v5_6_ru, диктор aidar, 48 кГц, CPU. Чуть медленнее и хриплее. Озвучка читает текст и не правит грамматику.
+Портрет   models/avatar/rasputin.jpg и пять ртов в models/avatar/mouths/. Рот идёт по буквам ответа. Нейросетевых губ нет.
+Промпт    datasets/books/rasputin/prompt_for_chat.txt
+Конфиг    config.yaml
+
+Готовые фразы, без модели: дети императрицы, «Меня звать Григорием Ефимовичем Распутиным.», родители, затем узнанная справка.
+«А в каком году?» и «у неё» ищутся с последним названным именем. В пакетном прогоне этого имени нет.
+
+Коллекция
+
+Обычный перезапуск qdrant.exe из этой папки данные не стирает.
+Полная пересборка: rasputin-rag/create_collection_improved.py. Она удаляет коллекцию и заново кладёт rag/cards/*.jsonl, кроме rejects.jsonl. Карточка короче 20 слов не попадает.

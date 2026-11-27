@@ -1,0 +1,21 @@
+venv/
+.venv/
+qdrant
+storage/
+snapshots/
+.qdrant-initialized
+__pycache__/
+*.pyc
+.env
+
+# Model weights. The portrait drawings in models/avatar are kept.
+models/**/*.safetensors
+models/**/*.bin
+models/**/*.mp4
+models/**/*.wav
+
+# Book texts and extracted cards.
+datasets/**/*.jsonl
+datasets/**/sources/
+datasets/**/biography/
+datasets/**/speech/

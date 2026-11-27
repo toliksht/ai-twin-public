@@ -1,0 +1,17 @@
+pyyaml
+qdrant-client
+sentence-transformers
+# Default pip torch is CPU-only. For RTX 5080:
+#   pip install torch --index-url https://download.pytorch.org/whl/cu130
+torch
+transformers
+peft
+accelerate
+kernels==0.17.2
+triton-windows==3.9.0.post30
+faster-whisper
+sounddevice
+soundfile
+omegaconf
+opencv-python
+# Optional 4-bit: bitsandbytes
