@@ -8,6 +8,10 @@ Search runs first, against a local Qdrant collection. A recognized fact is spoke
 
 Book texts, RAG cards, training pairs, and model weights stay out. Qwen3-8B is downloaded separately under its own license. `config.yaml` points the LoRA at `models/lora_adapter`, which is empty here. The portrait in `models/avatar/` is an original drawing.
 
+## License
+
+This repository is released under the [Unlicense](LICENSE). You can copy, change, and sell it with no conditions. Qwen3-8B is not included and stays under its own license.
+
 ## Slides
 
 The talk is a Marp deck.
