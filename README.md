@@ -6,7 +6,7 @@ Search runs first, against a local Qdrant collection. A recognized fact is spoke
 
 ## Not in this repository
 
-Book texts, RAG cards, training pairs, and model weights stay out. Qwen3-8B is downloaded separately under its own license. `config.yaml` points the LoRA at `models/lora_adapter`, which is empty here. The portrait in `models/avatar/` is an original drawing.
+Book texts, the book list, RAG cards, training pairs, and model weights stay out. Qwen3-8B is downloaded separately under its own license. `config.yaml` points the LoRA at `models/lora_adapter`, which is empty here. The portrait in `models/avatar/` is an original drawing.
 
 ## License
 
@@ -45,7 +45,7 @@ These scripts prepare data. They are not part of a live conversation. The book f
 
 | File | What it does |
 |---|---|
-| `datasets/books/rasputin/rag/prepare.py` | Reads the book list in `books.json`, drops empty pieces, and writes one prompt plus chunks for each pass: events, beliefs, character. |
+| `datasets/books/rasputin/rag/prepare.py` | Reads a local book list, drops empty pieces, and writes one prompt plus chunks for each pass: events, beliefs, character. The book list is not in this repository. |
 | `datasets/books/rasputin/rag/compile.py` | Turns the model's extraction output into one card per fact. A quote that is not in the fragment goes to `rejects.jsonl`. |
 | `datasets/books/rasputin/lora/merge_speech.py` | Joins the speech runs from the Life, the letters, and Zhukovskaya's notes into `speech.jsonl`. Drops `SKIP`, empty lines, and duplicates. |
 | `rasputin-rag/create_collection_improved.py` | Deletes the local `rasputin` collection and loads the card files into Qdrant. |
