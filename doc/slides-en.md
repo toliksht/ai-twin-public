@@ -1,6 +1,7 @@
 ---
 marp: true
 paginate: true
+html: true
 lang: en
 size: 16:9
 style: |
@@ -30,6 +31,7 @@ style: |
   .trio .sheet p { font-size: 18px; }
   .promptbox { background: #1c1c1c; color: #f4f0e6; border-radius: 10px; padding: 14px 18px; text-align: left; font-family: Consolas, "Courier New", monospace; font-size: 20px; line-height: 1.4; white-space: pre-wrap; }
   .pair .promptbox { flex: 1; font-size: 18px; }
+  video { width: 88%; max-height: 500px; }
 ---
 
 ![bg right:42%](../models/avatar/rasputin.jpg)
@@ -621,13 +623,9 @@ Matching lips to sounds is not part of the demo.
 
 # Live demo
 
-Three questions in a row.
+<video controls src="rasputin demo.mp4"></video>
 
-"What is your name?"
-One closed fact from the sheet.
-One free scene.
-
-Within half a minute the viewer sees that the portrait is speaking.
+Recorded on this machine. Prepared lines first, then the model answers.
 
 ---
 

@@ -1,6 +1,7 @@
 ---
 marp: true
 paginate: true
+html: true
 lang: ru
 size: 16:9
 style: |
@@ -30,6 +31,7 @@ style: |
   .trio .sheet p { font-size: 18px; }
   .promptbox { background: #1c1c1c; color: #f4f0e6; border-radius: 10px; padding: 14px 18px; text-align: left; font-family: Consolas, "Courier New", monospace; font-size: 20px; line-height: 1.4; white-space: pre-wrap; }
   .pair .promptbox { flex: 1; font-size: 18px; }
+  video { width: 88%; max-height: 500px; }
 ---
 
 ![bg right:42%](../models/avatar/rasputin.jpg)
@@ -621,13 +623,9 @@ SKIP, пустые строки и повторы выбросили.
 
 # Живой показ
 
-Три вопроса подряд.
+<video controls src="rasputin demo.mp4"></video>
 
-«Как тебя зовут».
-Один закрытый факт из справки.
-Одна свободная сцена.
-
-Зритель за полминуты видит, что говорит портрет.
+Запись с этой машины. Сначала готовые фразы, дальше отвечает модель.
 
 ---
 
