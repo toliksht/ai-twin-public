@@ -4,6 +4,12 @@ A local talking portrait of Grigory Rasputin. One machine, no internet. The pers
 
 Search runs first, against a local Qdrant collection. A recognized fact is spoken as a prepared line. Otherwise Qwen3-8B with a LoRA adapter retells one found card, or says it does not remember.
 
+## Demo
+
+[Watch the demo](doc/rasputin%20demo.mp4) (3 minutes). Prepared lines first, then the model answers.
+
+The same recording sits on the last slides of the [Russian deck](doc/slides.md) and the [English deck](doc/slides-en.md). GitHub does not play a video embedded inside those slides, so the link above is the one that opens the player.
+
 ## Not in this repository
 
 Book texts, the book list, RAG cards, training pairs, and model weights stay out. Qwen3-8B is downloaded separately under its own license. `config.yaml` points the LoRA at `models/lora_adapter`, which is empty here. The portrait in `models/avatar/` is an original drawing.

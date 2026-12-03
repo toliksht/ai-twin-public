@@ -625,6 +625,8 @@ Matching lips to sounds is not part of the demo.
 
 <video controls src="rasputin demo.mp4"></video>
 
+[Watch the demo](rasputin%20demo.mp4)
+
 Recorded on this machine. Prepared lines first, then the model answers.
 
 ---
