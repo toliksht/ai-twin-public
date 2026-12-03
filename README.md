@@ -6,9 +6,9 @@ Search runs first, against a local Qdrant collection. A recognized fact is spoke
 
 ## Demo
 
-[Watch the demo](doc/rasputin%20demo.mp4) (3 minutes). Prepared lines first, then the model answers.
+https://github.com/user-attachments/assets/aab3663c-d4dd-4dea-b2f4-609abf73e089
 
-The same recording sits on the last slides of the [Russian deck](doc/slides.md) and the [English deck](doc/slides-en.md). GitHub does not play a video embedded inside those slides, so the link above is the one that opens the player.
+Prepared lines first, then the model answers. The full file is [rasputin demo.mp4](doc/rasputin%20demo.mp4). The same recording is on the last slides of the [Russian deck](doc/slides.md) and the [English deck](doc/slides-en.md).
 
 ## Not in this repository
 
